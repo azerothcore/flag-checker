@@ -36,25 +36,38 @@
         </select>
 
         <br>
-        <!-- Input to enter the bitwise flag -->
+        <!-- Input to enter the bitwise flag. The result follows as it is typed. -->
         <label for="flagInput">Enter a bitmask value:</label>
-        <input type="number" id="flagInput" placeholder="Enter a number" min="0" />
-        <button onclick="checkFlags()">Check Flags</button>
-        <script>
-            document.addEventListener("keydown", function(event) {
-                if (event.key === "Enter") {
-                    checkFlags();
-                }
-            });
-        </script>
+        <input type="text" inputmode="numeric" id="flagInput" placeholder="12345 or 0x3039" autocomplete="off" />
+        <p id="inputMessage" class="message" hidden></p>
 
-        <!-- Output from script.js -->
+        <!-- Output from script.js: the flags the value holds, then the snippets to add or remove them -->
         <div class="output">
-        <h4 id="inputValueDisplay"></h4>
-        <ul id="flagList"></ul>
+            <h4 id="inputValueDisplay"></h4>
+            <table id="flagList" class="included"></table>
         </div>
-        <div class="addremove">
-        <ul id="combinedList"></ul>
+        <div class="addremove" id="combinedList"></div>
+
+        <!-- Every flag of the selected field. Ticking one changes the value. -->
+        <div class="flags">
+            <table id="flagTable">
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th>Bit</th>
+                        <th>Value</th>
+                        <th>Hex</th>
+                        <th class="name">Flag</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <!-- The value, in a small window that shows while the field above is scrolled out of sight -->
+        <div id="currentValue" class="current-value" hidden>
+            <span id="currentValueText"></span>
+            <button type="button" id="currentValueTop">Top</button>
         </div>
     </div>
 
