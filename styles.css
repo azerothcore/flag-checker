@@ -73,6 +73,28 @@ button:hover {
     background-color: #b60202;
 }
 
+/* Link to the wiki page of the selected flag, in the top right corner of the card */
+.container {
+    position: relative;
+}
+
+.wiki-link {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    color: #4da3ff;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.wiki-link:hover {
+    text-decoration: underline;
+}
+
+.wiki-link[hidden] {
+    display: none;
+}
+
 /* Style the result list and other elements */
 ul {
     list-style-type: none;

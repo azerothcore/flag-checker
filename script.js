@@ -14,12 +14,35 @@ function updateFlagOptions() {
         if (option.column !== null) {
             opt.dataset.column = option.column || option.value;
         }
+        if (option.wiki) {
+            opt.dataset.wiki = option.wiki;
+        }
         flagDropdown.appendChild(opt);
     });
+
+    updateWikiLink();
+}
+
+const WIKI_URL = "https://www.azerothcore.org/wiki/";
+
+// Point the link at the wiki page, and the section, of the selected flag.
+function updateWikiLink() {
+    const link = document.getElementById("wikiLink");
+    const selectedOption = document.getElementById("flagOptions").selectedOptions[0];
+    const wiki = selectedOption ? selectedOption.dataset.wiki : undefined;
+
+    link.hidden = !wiki;
+    if (!wiki) {
+        return;
+    }
+
+    link.href = WIKI_URL + wiki;
+    link.textContent = `\u{1F517} ${wiki.split("#")[0]} documentation`;
 }
 
 window.onload = function() {
     updateFlagOptions();
+    document.getElementById("flagOptions").addEventListener("change", updateWikiLink);
 };
 
 const immunityCommentFields = {
