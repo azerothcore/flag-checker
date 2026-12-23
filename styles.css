@@ -73,9 +73,11 @@ button:hover {
     background-color: #b60202;
 }
 
-/* Link to the wiki page of the selected flag, in the top right corner of the card */
+/* Link to the wiki page of the selected flag, in the top right corner of the card.
+   The card leaves a strip free for it at the top, so it never lies over the logo. */
 .container {
     position: relative;
+    padding-top: 44px;
 }
 
 .wiki-link {
