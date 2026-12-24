@@ -2,11 +2,16 @@
 body {
     font-family: Arial, sans-serif;
     display: flex;
-    justify-content: center;
+    flex-direction: column;
     align-items: center;
-    height: 100vh;
+    min-height: 100vh;
     background-color: #121212;
     margin: 0;
+}
+
+/* The navigation bar spans the page, the tool is centred in what is left below it */
+acore-navbar {
+    align-self: stretch;
 }
 
 h1, label, h4 {
@@ -14,6 +19,7 @@ h1, label, h4 {
 }
 
 .container {
+    margin: auto;
     text-align: center;
     background-color: #282828;
     padding: 20px;
