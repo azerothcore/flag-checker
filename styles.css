@@ -73,6 +73,30 @@ button:hover {
     background-color: #b60202;
 }
 
+/* Link to the wiki page of the selected flag, in the top right corner of the card.
+   The card leaves a strip free for it at the top, so it never lies over the logo. */
+.container {
+    position: relative;
+    padding-top: 44px;
+}
+
+.wiki-link {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    color: #4da3ff;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.wiki-link:hover {
+    text-decoration: underline;
+}
+
+.wiki-link[hidden] {
+    display: none;
+}
+
 /* Style the result list and other elements */
 ul {
     list-style-type: none;
@@ -83,4 +107,254 @@ li {
     text-align: left;
     color: whitesmoke;
     padding: 5px;
+}
+
+/* Dark scrollbars and form controls, to go with the page */
+html {
+    color-scheme: dark;
+}
+
+/* The page scrolls, not the card */
+body {
+    height: auto;
+    min-height: 100vh;
+}
+
+.container {
+    max-height: none;
+    margin: 20px;
+}
+
+/* Note under the value when it is not a number */
+.message {
+    color: #ff6b6b;
+    font-size: 14px;
+    margin: 0 0 10px;
+}
+
+.message[hidden] {
+    display: none;
+}
+
+.output, .addremove {
+    margin: 0 auto;
+}
+
+/* Tables: the flags the value holds, and every flag of the field */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    color: whitesmoke;
+    font-size: 15px;
+}
+
+th, td {
+    padding: 6px 10px;
+    border-bottom: 1px solid #3f3f3f;
+    text-align: right;
+    white-space: nowrap;
+}
+
+th.name, td.name {
+    width: 100%;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: break-word;
+}
+
+th {
+    position: sticky;
+    top: 0;
+    background-color: #1c1c1c;
+    font-size: 13px;
+    text-transform: uppercase;
+}
+
+td:not(.name) {
+    font-family: Consolas, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+}
+
+.included .unknown td {
+    color: #e9a15a;
+}
+
+.flags {
+    margin-top: 20px;
+    border: 1px solid #3f3f3f;
+    border-radius: 10px;
+    overflow: auto;
+}
+
+.flags tbody tr {
+    cursor: pointer;
+}
+
+.flags tbody tr:hover {
+    background-color: #333333;
+}
+
+.flags tbody tr.set {
+    background-color: #4a1414;
+}
+
+.flags input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    padding: 0;
+    accent-color: #d60202;
+    cursor: pointer;
+}
+
+/* A snippet: its name, a copy button, and the code on a line of its own */
+.snippet {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin: 12px 0;
+    color: whitesmoke;
+    font-size: 14px;
+    text-align: left;
+}
+
+.snippet pre {
+    flex: 1 1 100%;
+    margin: 0;
+    padding: 10px 12px;
+    border: 1px solid #575757;
+    border-radius: 6px;
+    background-color: #121212;
+    font-family: Consolas, Menlo, monospace;
+    font-size: 14px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* The colours of the SQL in a snippet */
+.sql-name {
+    color: #f0c674;
+}
+
+.sql-number {
+    color: #b39ddb;
+}
+
+.sql-operator {
+    color: #6cb6ff;
+}
+
+button.copy {
+    width: auto;
+    padding: 4px 12px;
+    border: 1px solid #575757;
+    border-radius: 6px;
+    box-shadow: none;
+    background-color: #3f3f3f;
+    font-size: 13px;
+}
+
+button.copy:hover {
+    background-color: #575757;
+}
+
+/* The value, in a small window at the bottom while the field it is typed in is out of sight */
+.current-value {
+    position: fixed;
+    bottom: 16px;
+    left: 50%;
+    z-index: 10;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: max-content;
+    max-width: calc(100vw - 24px);
+    box-sizing: border-box;
+    padding: 10px 12px 10px 18px;
+    border-radius: 12px;
+    background-color: #1c1c1c;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+    color: whitesmoke;
+    font-size: 15px;
+    font-style: italic;
+    font-weight: bold;
+}
+
+.current-value[hidden] {
+    display: none;
+}
+
+.current-value button {
+    width: auto;
+    padding: 8px 14px;
+    border-radius: 6px;
+    box-shadow: none;
+    background-color: #6c757d;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.current-value button:hover {
+    background-color: #5c636a;
+}
+
+/* Below the wide layout the table is used by touch: taller rows and a bigger box to hit */
+@media (max-width: 999px) {
+    /* Room to scroll the last row clear of the window with the current bitmask */
+    .container {
+        margin-bottom: 96px;
+    }
+
+    .flags td {
+        padding-top: 13px;
+        padding-bottom: 13px;
+        font-size: 16px;
+    }
+
+    .flags input[type="checkbox"] {
+        width: 22px;
+        height: 22px;
+    }
+
+    button.copy {
+        padding: 8px 16px;
+        font-size: 14px;
+    }
+}
+
+/* A narrow screen: leave the hexadecimal column out, so the names have room */
+@media (max-width: 599px) {
+    .flags th, .flags td {
+        padding-left: 6px;
+        padding-right: 6px;
+    }
+
+    .flags th:nth-child(4), .flags td:nth-child(4) {
+        display: none;
+    }
+}
+
+/* A wide screen: the form stays on the left, the table of flags takes the rest of the card */
+@media (min-width: 1000px) {
+    .container {
+        --card: min(1300px, calc(100vw - 40px));
+        --form: 460px;
+        position: relative;
+        width: var(--card);
+        min-height: min(820px, calc(100vh - 110px));
+        padding-right: calc(var(--card) - var(--form) - 20px);
+    }
+
+    .flags {
+        position: absolute;
+        top: 44px;
+        right: 20px;
+        bottom: 20px;
+        left: calc(var(--form) + 20px);
+        margin: 0;
+    }
 }

@@ -6,6 +6,8 @@
 
 ![AzerothCore Flag Checker](flagchecker.png)
 
+![AzerothCore Flag Checker on a phone](flagchecker-mobile.png)
+
 ## Features
 
 Currently supports
